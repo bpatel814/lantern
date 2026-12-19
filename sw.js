@@ -1,10 +1,10 @@
 // Stay in this game's folder. Cache only the public shell and sealed packs.
 const prefix='lantern-travel-bag-'
-const version='a95fd2cc2160ee7c'
+const version='48faced342bab5a1'
 const cacheName=prefix+version
 const root=self.registration.scope
-const files=['./','garden.js','house-180.png','house-192.png','house-512.png',
-  ...Array.from({length:15},(_,i)=>'p'+i+'.bin?v='+version)]
+const files=['./','garden-48faced342bab5a1.js','house-180.png','house-192.png','house-512.png',
+  ...["p0-48faced342bab5a1.bin","p1.bin?v=a95fd2cc2160ee7c","p2.bin?v=a95fd2cc2160ee7c","p3.bin?v=a95fd2cc2160ee7c","p4.bin?v=a95fd2cc2160ee7c","p5.bin?v=a95fd2cc2160ee7c","p6.bin?v=a95fd2cc2160ee7c","p7.bin?v=a95fd2cc2160ee7c","p8.bin?v=a95fd2cc2160ee7c","p9.bin?v=a95fd2cc2160ee7c","p10.bin?v=a95fd2cc2160ee7c","p11.bin?v=a95fd2cc2160ee7c","p12.bin?v=a95fd2cc2160ee7c","p13.bin?v=a95fd2cc2160ee7c","p14.bin?v=a95fd2cc2160ee7c"]]
 const url=path=>new URL(path,root).href
 const allowed=new Set(files.map(url))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -13,7 +13,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   async function save(){
     while(queue.length){
       const path=queue.shift()
-      const r=await fetch(path,{cache:path.includes('.bin?')?'default':'reload'})
+      const r=await fetch(path,{cache:path.includes('.bin')?'default':'reload'})
       if(!r.ok)throw Error('incomplete')
       await cache.put(path,r)
     }
