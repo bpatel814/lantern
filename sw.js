@@ -1,10 +1,10 @@
 // Stay in this game's folder. Cache only the public shell and sealed packs.
 const prefix='lantern-travel-bag-'
-const version='1cd5adeca116c7af'
+const version='332ee4c2ebd037c8'
 const cacheName=prefix+version
 const root=self.registration.scope
-const files=['./','garden-1cd5adeca116c7af.js','house-180.png','house-192.png','house-512.png',
-  ...["p0-1cd5adeca116c7af.bin","p1-1cd5adeca116c7af.bin","p2-1cd5adeca116c7af.bin","p3-1cd5adeca116c7af.bin","p4-1cd5adeca116c7af.bin","p5-1cd5adeca116c7af.bin","p6-1cd5adeca116c7af.bin","p7-1cd5adeca116c7af.bin","p8-1cd5adeca116c7af.bin","p9-1cd5adeca116c7af.bin","p10-1cd5adeca116c7af.bin","p11-1cd5adeca116c7af.bin","p12-1cd5adeca116c7af.bin","p13-1cd5adeca116c7af.bin","p14-1cd5adeca116c7af.bin","p15-1cd5adeca116c7af.bin","p16-1cd5adeca116c7af.bin","p17-1cd5adeca116c7af.bin","p18-1cd5adeca116c7af.bin"]]
+const files=['./','garden-332ee4c2ebd037c8.js','house-180.png','house-192.png','house-512.png',
+  ...["p0-332ee4c2ebd037c8.bin","p1-1cd5adeca116c7af.bin","p2-1cd5adeca116c7af.bin","p3-1cd5adeca116c7af.bin","p4-1cd5adeca116c7af.bin","p5-1cd5adeca116c7af.bin","p6-1cd5adeca116c7af.bin","p7-1cd5adeca116c7af.bin","p8-1cd5adeca116c7af.bin","p9-1cd5adeca116c7af.bin","p10-1cd5adeca116c7af.bin","p11-1cd5adeca116c7af.bin","p12-1cd5adeca116c7af.bin","p13-1cd5adeca116c7af.bin","p14-1cd5adeca116c7af.bin","p15-1cd5adeca116c7af.bin","p16-1cd5adeca116c7af.bin","p17-1cd5adeca116c7af.bin","p18-332ee4c2ebd037c8.bin","p19-332ee4c2ebd037c8.bin"]]
 const url=path=>new URL(path,root).href
 const allowed=new Set(files.map(url))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
