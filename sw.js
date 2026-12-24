@@ -1,10 +1,10 @@
 // Stay in this game's folder. Cache only the public shell and sealed packs.
 const prefix='lantern-travel-bag-'
-const version='51bcf1c2b870c73c'
+const version='1cd5adeca116c7af'
 const cacheName=prefix+version
 const root=self.registration.scope
-const files=['./','garden-51bcf1c2b870c73c.js','house-180.png','house-192.png','house-512.png',
-  ...["p0-51bcf1c2b870c73c.bin","p1.bin?v=a95fd2cc2160ee7c","p2.bin?v=a95fd2cc2160ee7c","p3.bin?v=a95fd2cc2160ee7c","p4.bin?v=a95fd2cc2160ee7c","p5.bin?v=a95fd2cc2160ee7c","p6.bin?v=a95fd2cc2160ee7c","p7.bin?v=a95fd2cc2160ee7c","p8.bin?v=a95fd2cc2160ee7c","p9.bin?v=a95fd2cc2160ee7c","p10.bin?v=a95fd2cc2160ee7c","p11.bin?v=a95fd2cc2160ee7c","p12-ed6eb6379d473a45.bin","p13.bin?v=a95fd2cc2160ee7c","p14.bin?v=a95fd2cc2160ee7c","p15-ed6eb6379d473a45.bin","p16-bfd90b77fef942f1.bin"]]
+const files=['./','garden-1cd5adeca116c7af.js','house-180.png','house-192.png','house-512.png',
+  ...["p0-1cd5adeca116c7af.bin","p1-1cd5adeca116c7af.bin","p2-1cd5adeca116c7af.bin","p3-1cd5adeca116c7af.bin","p4-1cd5adeca116c7af.bin","p5-1cd5adeca116c7af.bin","p6-1cd5adeca116c7af.bin","p7-1cd5adeca116c7af.bin","p8-1cd5adeca116c7af.bin","p9-1cd5adeca116c7af.bin","p10-1cd5adeca116c7af.bin","p11-1cd5adeca116c7af.bin","p12-1cd5adeca116c7af.bin","p13-1cd5adeca116c7af.bin","p14-1cd5adeca116c7af.bin","p15-1cd5adeca116c7af.bin","p16-1cd5adeca116c7af.bin","p17-1cd5adeca116c7af.bin","p18-1cd5adeca116c7af.bin"]]
 const url=path=>new URL(path,root).href
 const allowed=new Set(files.map(url))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -19,7 +19,6 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
     }
   }
   await Promise.all([save(),save(),save()])
-  // Only the Beta button is new, so an open tab can use these files at its next reload.
   await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -31,6 +30,8 @@ self.addEventListener('fetch',e=>{
   if(req.method!=='GET') return
   const target=new URL(req.url)
   target.hash=''
+  // A saved Beta address, also without a connection.
+  if(req.mode==='navigate' && target.href.startsWith(root) && /^beta(\/|$)/.test(target.href.slice(root.length).split('?')[0])) return e.respondWith(new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#1e1a17\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Lantern Garden</title><style>html{background:#1e1a17}</style><script>location.replace(location.pathname.replace(/\\/beta\\d*(\\/.*)?$/,'/')+location.hash)</script></head><body></body></html>",{headers:{'Content-Type':'text/html; charset=utf-8'}}))
   if(target.pathname===new URL('index.html',root).pathname)target.pathname=new URL(root).pathname
   if(target.pathname===new URL(root).pathname)target.search=''
   if(!allowed.has(target.href))return

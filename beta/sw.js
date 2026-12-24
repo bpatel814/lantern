@@ -1,50 +1,14 @@
-// Stay in this game's folder. Cache only the public shell and sealed packs.
-const prefix='beta-lantern-travel-bag-'
-const version='7a9ca08cf93e21b8'
-const cacheName=prefix+version
-const root=self.registration.scope
-const files=['./','garden-7a9ca08cf93e21b8.js','house-180.png','house-192.png','house-512.png',
-  ...["p0-7a9ca08cf93e21b8.bin","p1-ae64a8400b8ac1da.bin","p2-ae64a8400b8ac1da.bin","p3-ae64a8400b8ac1da.bin","p4-ae64a8400b8ac1da.bin","p5-ae64a8400b8ac1da.bin","p6-ae64a8400b8ac1da.bin","p7-ae64a8400b8ac1da.bin","p8-ae64a8400b8ac1da.bin","p9-ae64a8400b8ac1da.bin","p10-ae64a8400b8ac1da.bin","p11-ae64a8400b8ac1da.bin","p12-ae64a8400b8ac1da.bin","p13-ae64a8400b8ac1da.bin","p14-ae64a8400b8ac1da.bin","p15-ae64a8400b8ac1da.bin","p16-ae64a8400b8ac1da.bin","p17-7a9ca08cf93e21b8.bin","p18-7a9ca08cf93e21b8.bin"]]
-const url=path=>new URL(path,root).href
-const allowed=new Set(files.map(url))
-self.addEventListener('install',e=>e.waitUntil((async()=>{
-  const cache=await caches.open(cacheName)
-  const queue=[...allowed]
-  async function save(){
-    while(queue.length){
-      const path=queue.shift()
-      const r=await fetch(path,{cache:path.includes('.bin')?'default':'reload'})
-      if(!r.ok)throw Error('incomplete')
-      await cache.put(path,r)
-    }
-  }
-  await Promise.all([save(),save(),save()])
-})()))
+// This Beta is the regular game now. This takes the place of its offline helper: it drops the old copy,
+// shows an open Beta window the way to the regular game, and removes itself.
+self.addEventListener('install',()=>self.skipWaiting())
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
-  for(const key of await caches.keys()) if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key)
+  const beta=new URL(self.registration.scope), name=beta.pathname.split('/').at(-2), home=beta.href.slice(0,-name.length-1)
+  for (const key of await caches.keys()) if (key.startsWith(name+'-')) await caches.delete(key)
   await self.clients.claim()
+  for (const page of await self.clients.matchAll({type:'window'})) {
+    const at=new URL(page.url)
+    // The web copy opens only with the part after #. Without it, leave the page be: a reload finds the way.
+    if (at.href.startsWith(beta.href) && (at.hash || home===beta.origin+'/')) await page.navigate(home+at.hash).catch(()=>{})
+  }
+  await self.registration.unregister()
 })()))
-self.addEventListener('fetch',e=>{
-  const req=e.request
-  if(req.method!=='GET') return
-  const target=new URL(req.url)
-  target.hash=''
-  if(target.pathname===new URL('index.html',root).pathname)target.pathname=new URL(root).pathname
-  if(target.pathname===new URL(root).pathname)target.search=''
-  if(!allowed.has(target.href))return
-  e.respondWith((async()=>{
-    const cache=await caches.open(cacheName)
-    const saved=await cache.match(target.href)
-    if(saved)return saved
-    const r=await fetch(req)
-    if(r.ok)await cache.put(target.href,r.clone()).catch(()=>{})
-    return r
-  })())
-})
-self.addEventListener('message',e=>{
-  if(e.data!=='check' || !e.ports[0])return
-  e.waitUntil((async()=>{
-    const present=new Set((await (await caches.open(cacheName)).keys()).map(k=>k.url))
-    e.ports[0].postMessage(files.every(path=>present.has(url(path))))
-  })())
-})
