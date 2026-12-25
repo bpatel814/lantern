@@ -1,10 +1,10 @@
 // Stay in this game's folder. Cache only the public shell and sealed packs.
 const prefix='beta2-lantern-travel-bag-'
-const version='9ad112bde4b6a97d'
+const version='b0e780677731834c'
 const cacheName=prefix+version
 const root=self.registration.scope
-const files=['./','garden-9ad112bde4b6a97d.js','house-180.png','house-192.png','house-512.png',
-  ...["p0-9ad112bde4b6a97d.bin","p1-d35c48e3fa82f96a.bin","p2-d35c48e3fa82f96a.bin","p3-d35c48e3fa82f96a.bin","p4-d35c48e3fa82f96a.bin","p5-d35c48e3fa82f96a.bin","p6-d35c48e3fa82f96a.bin","p7-d35c48e3fa82f96a.bin","p8-d35c48e3fa82f96a.bin","p9-d35c48e3fa82f96a.bin","p10-4db62904238a9bef.bin","p11-d35c48e3fa82f96a.bin","p12-d35c48e3fa82f96a.bin","p13-d35c48e3fa82f96a.bin","p14-d35c48e3fa82f96a.bin","p15-4db62904238a9bef.bin","p16-4db62904238a9bef.bin","p17-4db62904238a9bef.bin","p18-48a8395de085b26c.bin","p19-1cb4b5a53593a1b5.bin","p20-1cb4b5a53593a1b5.bin"]]
+const files=['./','garden-b0e780677731834c.js','house-180.png','house-192.png','house-512.png',
+  ...["p0-b0e780677731834c.bin","p1-b0e780677731834c.bin","p2-b0e780677731834c.bin","p3-b0e780677731834c.bin","p4-d35c48e3fa82f96a.bin","p5-d35c48e3fa82f96a.bin","p6-b0e780677731834c.bin","p7-d35c48e3fa82f96a.bin","p8-d35c48e3fa82f96a.bin","p9-b0e780677731834c.bin","p10-b0e780677731834c.bin","p11-b0e780677731834c.bin","p12-d35c48e3fa82f96a.bin","p13-b0e780677731834c.bin","p14-d35c48e3fa82f96a.bin","p15-4db62904238a9bef.bin","p16-b0e780677731834c.bin","p17-b0e780677731834c.bin","p18-b0e780677731834c.bin","p19-b0e780677731834c.bin","p20-b0e780677731834c.bin","p21-b0e780677731834c.bin","p22-b0e780677731834c.bin","p23-b0e780677731834c.bin","p24-b0e780677731834c.bin","p25-b0e780677731834c.bin","p26-b0e780677731834c.bin","p27-b0e780677731834c.bin","p28-b0e780677731834c.bin","p29-b0e780677731834c.bin","p30-b0e780677731834c.bin","p31-b0e780677731834c.bin","p32-b0e780677731834c.bin","p33-b0e780677731834c.bin","p34-b0e780677731834c.bin","p35-b0e780677731834c.bin","p36-b0e780677731834c.bin","p37-b0e780677731834c.bin","p38-b0e780677731834c.bin","p39-b0e780677731834c.bin","p40-b0e780677731834c.bin","p41-b0e780677731834c.bin"]]
 const url=path=>new URL(path,root).href
 const allowed=new Set(files.map(url))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
