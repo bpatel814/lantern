@@ -1,10 +1,10 @@
 // Stay in this game's folder. Cache only the public shell and sealed packs.
 const prefix='lantern-travel-bag-'
-const version='332ee4c2ebd037c8'
+const version='520f981e8555cf68'
 const cacheName=prefix+version
 const root=self.registration.scope
-const files=['./','garden-332ee4c2ebd037c8.js','house-180.png','house-192.png','house-512.png',
-  ...["p0-332ee4c2ebd037c8.bin","p1-1cd5adeca116c7af.bin","p2-1cd5adeca116c7af.bin","p3-1cd5adeca116c7af.bin","p4-1cd5adeca116c7af.bin","p5-1cd5adeca116c7af.bin","p6-1cd5adeca116c7af.bin","p7-1cd5adeca116c7af.bin","p8-1cd5adeca116c7af.bin","p9-1cd5adeca116c7af.bin","p10-1cd5adeca116c7af.bin","p11-1cd5adeca116c7af.bin","p12-1cd5adeca116c7af.bin","p13-1cd5adeca116c7af.bin","p14-1cd5adeca116c7af.bin","p15-1cd5adeca116c7af.bin","p16-1cd5adeca116c7af.bin","p17-1cd5adeca116c7af.bin","p18-332ee4c2ebd037c8.bin","p19-332ee4c2ebd037c8.bin"]]
+const files=['./','garden-520f981e8555cf68.js','house-180.png','house-192.png','house-512.png','move.html','move.js',
+  ...["p0-520f981e8555cf68.bin","p1-520f981e8555cf68.bin","p2-520f981e8555cf68.bin","p3-520f981e8555cf68.bin","p4-520f981e8555cf68.bin","p5-520f981e8555cf68.bin","p6-520f981e8555cf68.bin","p7-520f981e8555cf68.bin","p8-520f981e8555cf68.bin","p9-520f981e8555cf68.bin","p10-520f981e8555cf68.bin","p11-520f981e8555cf68.bin","p12-520f981e8555cf68.bin","p13-520f981e8555cf68.bin","p14-520f981e8555cf68.bin","p15-520f981e8555cf68.bin","p16-520f981e8555cf68.bin","p17-520f981e8555cf68.bin","p18-520f981e8555cf68.bin","p19-520f981e8555cf68.bin","p20-520f981e8555cf68.bin","p21-520f981e8555cf68.bin","p22-520f981e8555cf68.bin","p23-520f981e8555cf68.bin","p24-520f981e8555cf68.bin","p25-520f981e8555cf68.bin","p26-520f981e8555cf68.bin","p27-520f981e8555cf68.bin","p28-520f981e8555cf68.bin","p29-520f981e8555cf68.bin","p30-520f981e8555cf68.bin","p31-520f981e8555cf68.bin","p32-520f981e8555cf68.bin","p33-520f981e8555cf68.bin","p34-520f981e8555cf68.bin","p35-520f981e8555cf68.bin","p36-520f981e8555cf68.bin","p37-520f981e8555cf68.bin","p38-520f981e8555cf68.bin","p39-520f981e8555cf68.bin","p40-520f981e8555cf68.bin","p41-520f981e8555cf68.bin","p42-520f981e8555cf68.bin","p43-520f981e8555cf68.bin","p44-520f981e8555cf68.bin","p45-520f981e8555cf68.bin","p46-520f981e8555cf68.bin","p47-520f981e8555cf68.bin","p48-520f981e8555cf68.bin","p49-520f981e8555cf68.bin"]]
 const url=path=>new URL(path,root).href
 const allowed=new Set(files.map(url))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -31,7 +31,7 @@ self.addEventListener('fetch',e=>{
   const target=new URL(req.url)
   target.hash=''
   // A saved Beta address, also without a connection.
-  if(req.mode==='navigate' && target.href.startsWith(root) && /^beta(\/|$)/.test(target.href.slice(root.length).split('?')[0])) return e.respondWith(new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#1e1a17\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Lantern Garden</title><style>html{background:#1e1a17}</style><script>location.replace(location.pathname.replace(/\\/beta\\d*(\\/.*)?$/,'/')+location.hash)</script></head><body></body></html>",{headers:{'Content-Type':'text/html; charset=utf-8'}}))
+  if(req.mode==='navigate' && target.href.startsWith(root) && /^(beta|beta2)(\/|$)/.test(target.href.slice(root.length).split('?')[0])) return e.respondWith(new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#1e1a17\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Lantern Garden</title><style>html{background:#1e1a17}</style><script>location.replace(location.pathname.replace(/\\/beta\\d*(\\/.*)?$/,'/')+location.hash)</script></head><body></body></html>",{headers:{'Content-Type':'text/html; charset=utf-8'}}))
   if(target.pathname===new URL('index.html',root).pathname)target.pathname=new URL(root).pathname
   if(target.pathname===new URL(root).pathname)target.search=''
   if(!allowed.has(target.href))return
